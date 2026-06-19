@@ -1,0 +1,141 @@
+{
+    "findings": [
+        {
+            "accountId": "938145531618",
+            "archived": false,
+            "category": "CLASSIFICATION",
+            "classificationDetails": {
+                "detailedResultsLocation": "s3://[export-config-not-set]/AWSLogs/938145531618/Macie/us-east-1/1835fffeb7de67ce10456f6602389735/938145531618/a7086348-5638-32a3-8df0-0d6db560162c.jsonl.gz",
+                "jobArn": "arn:aws:macie2:us-east-1:938145531618:classification-job/1835fffeb7de67ce10456f6602389735",
+                "jobId": "1835fffeb7de67ce10456f6602389735",
+                "originType": "SENSITIVE_DATA_DISCOVERY_JOB",
+                "result": {
+                    "additionalOccurrences": false,
+                    "customDataIdentifiers": {
+                        "detections": [],
+                        "totalCount": 0
+                    },
+                    "mimeType": "text/plain",
+                    "sensitiveData": [
+                        {
+                            "category": "PERSONAL_INFORMATION",
+                            "detections": [
+                                {
+                                    "count": 1,
+                                    "occurrences": {
+                                        "lineRanges": [
+                                            {
+                                                "end": 5,
+                                                "start": 5,
+                                                "startColumn": 16
+                                            }
+                                        ]
+                                    },
+                                    "type": "USA_SOCIAL_SECURITY_NUMBER"
+                                }
+                            ],
+                            "totalCount": 1
+                        }
+                    ],
+                    "sizeClassified": 242,
+                    "status": {
+                        "code": "COMPLETE"
+                    }
+                }
+            },
+            "count": 1,
+            "createdAt": "2026-06-19T09:37:18.341000+00:00",
+            "description": "The S3 object contains personal information such as names, mailing addresses, or driver?s license identification numbers.",
+            "id": "8bb19e9036fb76fb839b9f2f59e1c091",
+            "partition": "aws",
+            "region": "us-east-1",
+            "resourcesAffected": {
+                "s3Bucket": {
+                    "allowsUnencryptedObjectUploads": "TRUE",
+                    "arn": "arn:aws:s3:::macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z",
+                    "createdAt": "2026-06-19T09:14:51+00:00",
+                    "defaultServerSideEncryption": {
+                        "encryptionType": "AES256"
+                    },
+                    "name": "macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z",
+                    "owner": {
+                        "displayName": "null",
+                        "id": "4bbc5253aede0c416015194bb45b9496a7950a404359df0e35cb6f2f240362ec"
+                    },
+                    "publicAccess": {
+                        "effectivePermission": "NOT_PUBLIC",
+                        "permissionConfiguration": {
+                            "accountLevelPermissions": {
+                                "blockPublicAccess": {
+                                    "blockPublicAcls": false,
+                                    "blockPublicPolicy": false,
+                                    "ignorePublicAcls": false,
+                                    "restrictPublicBuckets": false
+                                }
+                            },
+                            "bucketLevelPermissions": {
+                                "accessControlList": {
+                                    "allowsPublicReadAccess": false,
+                                    "allowsPublicWriteAccess": false
+                                },
+                                "blockPublicAccess": {
+                                    "blockPublicAcls": true,
+                                    "blockPublicPolicy": true,
+                                    "ignorePublicAcls": true,
+                                    "restrictPublicBuckets": true
+                                },
+                                "bucketPolicy": {
+                                    "allowsPublicReadAccess": false,
+                                    "allowsPublicWriteAccess": false
+                                }
+                            }
+                        }
+                    },
+                    "tags": [
+                        {
+                            "key": "Project",
+                            "value": "macie-s3-alerts"
+                        },
+                        {
+                            "key": "aws:cloudformation:stack-name",
+                            "value": "macie-s3-alerts-lab"
+                        },
+                        {
+                            "key": "aws:cloudformation:logical-id",
+                            "value": "SensitiveDataBucket"
+                        },
+                        {
+                            "key": "aws:cloudformation:stack-id",
+                            "value": "arn:aws:cloudformation:us-east-1:938145531618:stack/macie-s3-alerts-lab/4c9932b0-6bbf-11f1-8c7b-0efc43116c99"
+                        }
+                    ]
+                },
+                "s3Object": {
+                    "bucketArn": "arn:aws:s3:::macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z",
+                    "eTag": "d21d0ab4634c19ccbddd6f5c886eca16",
+                    "extension": "txt",
+                    "key": "sample-data/employee-records.txt",
+                    "lastModified": "2026-06-19T09:16:34+00:00",
+                    "path": "macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z/sample-data/employee-records.txt",
+                    "publicAccess": false,
+                    "serverSideEncryption": {
+                        "encryptionType": "AES256"
+                    },
+                    "size": 242,
+                    "storageClass": "STANDARD",
+                    "tags": [],
+                    "versionId": ""
+                }
+            },
+            "sample": false,
+            "schemaVersion": "1.0",
+            "severity": {
+                "description": "High",
+                "score": 3
+            },
+            "title": "The S3 object contains personal information",
+            "type": "SensitiveData:S3Object/Personal",
+            "updatedAt": "2026-06-19T09:37:18.341000+00:00"
+        }
+    ]
+}

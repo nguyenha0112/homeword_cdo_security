@@ -1,0 +1,8 @@
+COMMAND: aws sts get-caller-identity --output json
+
+{
+    "UserId": "AIDA5U3OUY3RFS4NIRDH4",
+    "Account": "938145531618",
+    "Arn": "arn:aws:iam::938145531618:user/terraform-cli-user"
+}
+

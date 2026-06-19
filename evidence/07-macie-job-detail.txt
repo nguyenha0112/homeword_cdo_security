@@ -1,0 +1,35 @@
+{
+    "allowListIds": [],
+    "clientToken": "583436da-efdb-4d45-a0d4-f9035435312b",
+    "createdAt": "2026-06-19T09:33:00.129463+00:00",
+    "customDataIdentifierIds": [],
+    "description": "One-time Macie scan for the S3 sensitive data lab.",
+    "initialRun": false,
+    "jobArn": "arn:aws:macie2:us-east-1:938145531618:classification-job/1835fffeb7de67ce10456f6602389735",
+    "jobId": "1835fffeb7de67ce10456f6602389735",
+    "jobStatus": "RUNNING",
+    "jobType": "ONE_TIME",
+    "lastRunErrorStatus": {
+        "code": "NONE"
+    },
+    "lastRunTime": "2026-06-19T09:33:05.442103+00:00",
+    "managedDataIdentifierSelector": "RECOMMENDED",
+    "name": "macie-sensitive-data-s3-lab-20260619163251",
+    "s3JobDefinition": {
+        "bucketDefinitions": [
+            {
+                "accountId": "938145531618",
+                "buckets": [
+                    "macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z"
+                ]
+            }
+        ],
+        "scoping": {}
+    },
+    "samplingPercentage": 100,
+    "statistics": {
+        "approximateNumberOfObjectsToProcess": 0.0,
+        "numberOfRuns": 1.0
+    },
+    "tags": {}
+}

@@ -1,0 +1,102 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Detect sensitive data in S3 with Amazon Macie and send findings to email through EventBridge and SNS.
+
+Parameters:
+  EmailAddress:
+    Type: String
+    Description: Email address that receives SNS notifications.
+  ProjectName:
+    Type: String
+    Default: macie-s3-alerts
+    AllowedPattern: "^[a-zA-Z0-9-]+$"
+    Description: Prefix for lab resources.
+  EnableMacie:
+    Type: String
+    Default: "true"
+    AllowedValues:
+      - "true"
+      - "false"
+    Description: Set false when the AWS account has not subscribed to Amazon Macie yet.
+
+Conditions:
+  CreateMacieSession: !Equals [!Ref EnableMacie, "true"]
+
+Resources:
+  MacieSession:
+    Type: AWS::Macie::Session
+    Condition: CreateMacieSession
+    Properties:
+      FindingPublishingFrequency: FIFTEEN_MINUTES
+      Status: ENABLED
+
+  SensitiveDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - Key: Project
+          Value: !Ref ProjectName
+
+  MacieAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Macie sensitive data alerts
+      TopicName: !Sub "${ProjectName}-topic-${AWS::AccountId}-${AWS::Region}"
+
+  EmailSubscription:
+    Type: AWS::SNS::Subscription
+    Properties:
+      Endpoint: !Ref EmailAddress
+      Protocol: email
+      TopicArn: !Ref MacieAlertsTopic
+
+  EventBridgeToSnsPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref MacieAlertsTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowEventBridgePublish
+            Effect: Allow
+            Principal:
+              Service: events.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref MacieAlertsTopic
+
+  MacieFindingRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: !Sub "${ProjectName}-macie-findings"
+      Description: Send Amazon Macie findings to SNS.
+      EventPattern:
+        source:
+          - aws.macie
+        detail-type:
+          - Macie Finding
+      State: ENABLED
+      Targets:
+        - Arn: !Ref MacieAlertsTopic
+          Id: MacieAlertsTopic
+
+Outputs:
+  BucketName:
+    Description: S3 bucket scanned by Macie.
+    Value: !Ref SensitiveDataBucket
+    Export:
+      Name: !Sub "${AWS::StackName}-BucketName"
+  TopicArn:
+    Description: SNS topic for Macie alerts.
+    Value: !Ref MacieAlertsTopic
+  EventRuleName:
+    Description: EventBridge rule that sends Macie findings to SNS.
+    Value: !Ref MacieFindingRule

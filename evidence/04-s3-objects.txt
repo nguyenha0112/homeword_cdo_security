@@ -1,0 +1,6 @@
+COMMAND: aws s3 ls s3://$(aws cloudformation describe-stacks --stack-name macie-s3-alerts-lab --region us-east-1 --query "Stacks[0].Outputs[?OutputKey=='BucketName'].OutputValue | [0]" --output text)/sample-data/ --region us-east-1
+
+2026-06-19 16:16:33        273 customers.csv
+2026-06-19 16:16:34        242 employee-records.txt
+2026-06-19 16:16:34        407 payment-notes.json
+

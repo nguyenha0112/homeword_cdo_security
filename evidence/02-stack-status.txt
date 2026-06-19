@@ -1,0 +1,68 @@
+COMMAND: aws cloudformation describe-stacks --stack-name macie-s3-alerts-lab --region us-east-1 --output json
+
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:us-east-1:938145531618:stack/macie-s3-alerts-lab/4c9932b0-6bbf-11f1-8c7b-0efc43116c99",
+            "StackName": "macie-s3-alerts-lab",
+            "Description": "Detect sensitive data in S3 with Amazon Macie and send findings to email through EventBridge and SNS.",
+            "Parameters": [
+                {
+                    "ParameterKey": "EnableMacie",
+                    "ParameterValue": "false"
+                },
+                {
+                    "ParameterKey": "ProjectName",
+                    "ParameterValue": "macie-s3-alerts"
+                },
+                {
+                    "ParameterKey": "EmailAddress",
+                    "ParameterValue": "nguyen229396@gmail.com"
+                }
+            ],
+            "CreationTime": "2026-06-19T09:14:39.406000+00:00",
+            "LastUpdatedTime": "2026-06-19T09:29:49.029000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "UPDATE_ROLLBACK_COMPLETE",
+            "DisableRollback": false,
+            "NotificationARNs": [],
+            "Capabilities": [
+                "CAPABILITY_NAMED_IAM"
+            ],
+            "Outputs": [
+                {
+                    "OutputKey": "BucketName",
+                    "OutputValue": "macie-s3-alerts-lab-sensitivedatabucket-zqquiakxqa8z",
+                    "Description": "S3 bucket scanned by Macie.",
+                    "ExportName": "macie-s3-alerts-lab-BucketName"
+                },
+                {
+                    "OutputKey": "TopicArn",
+                    "OutputValue": "arn:aws:sns:us-east-1:938145531618:macie-s3-alerts-topic-938145531618-us-east-1",
+                    "Description": "SNS topic for Macie alerts."
+                },
+                {
+                    "OutputKey": "EventRuleName",
+                    "OutputValue": "macie-s3-alerts-macie-findings",
+                    "Description": "EventBridge rule that sends Macie findings to SNS."
+                }
+            ],
+            "Tags": [],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            },
+            "LastOperations": [
+                {
+                    "OperationType": "ROLLBACK",
+                    "OperationId": "ab3883b0-4c16-4655-8c20-60ba7343113c"
+                },
+                {
+                    "OperationType": "UPDATE_STACK",
+                    "OperationId": "38acf8c2-f8c1-42c5-8617-1a7af9b91c61"
+                }
+            ]
+        }
+    ]
+}
+

@@ -1,0 +1,4 @@
+customer_id,full_name,email,phone,credit_card
+1001,Alice Nguyen,alice.nguyen@example.com,+1-202-555-0148,4111-1111-1111-1111
+1002,Brian Tran,brian.tran@example.net,+1-202-555-0199,5555-5555-5555-4444
+1003,Carla Pham,carla.pham@example.org,+1-202-555-0172,3782-822463-10005

@@ -1,0 +1,8 @@
+COMMAND: aws macie2 list-findings --region us-east-1
+
+{
+    "findingIds": [
+        "8bb19e9036fb76fb839b9f2f59e1c091"
+    ]
+}
+

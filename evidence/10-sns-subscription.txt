@@ -1,0 +1,11 @@
+{
+    "Subscriptions": [
+        {
+            "SubscriptionArn": "PendingConfirmation",
+            "Owner": "938145531618",
+            "Protocol": "email",
+            "Endpoint": "nguyen229396@gmail.com",
+            "TopicArn": "arn:aws:sns:us-east-1:938145531618:macie-s3-alerts-topic-938145531618-us-east-1"
+        }
+    ]
+}

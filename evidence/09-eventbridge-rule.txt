@@ -1,0 +1,9 @@
+{
+    "Name": "macie-s3-alerts-macie-findings",
+    "Arn": "arn:aws:events:us-east-1:938145531618:rule/macie-s3-alerts-macie-findings",
+    "EventPattern": "{\"detail-type\":[\"Macie Finding\"],\"source\":[\"aws.macie\"]}",
+    "State": "ENABLED",
+    "Description": "Send Amazon Macie findings to SNS.",
+    "EventBusName": "default",
+    "CreatedBy": "938145531618"
+}

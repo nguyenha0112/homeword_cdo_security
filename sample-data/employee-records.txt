@@ -1,0 +1,11 @@
+Confidential employee onboarding notes
+
+Employee: Minh Le
+Email: minh.le@example.com
+US SSN sample: 123-45-6789
+Passport sample: X1234567
+
+Employee: Sara Ho
+Email: sara.ho@example.com
+US SSN sample: 987-65-4320
+Bank routing sample: 021000021

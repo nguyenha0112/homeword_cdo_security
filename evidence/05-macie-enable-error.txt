@@ -1,0 +1,12 @@
+COMMAND: aws macie2 enable-macie --region us-east-1
+
+aws : 
+At line:1 char:1
++ aws macie2 enable-macie --region us-east-1 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+aws: [ERROR]: An error occurred (ConflictException) when calling the EnableMacie operation: Macie has already been 
+enabled
+
